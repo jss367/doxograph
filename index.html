@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Doxograph · Organize papers by what they claim</title>
+  <meta name="description" content="Split research papers into claims backed by verbatim quotes, group them by topic, and see where the papers agree and disagree.">
+  <link rel="icon" href="doxograph-icon.webp">
+  <link rel="canonical" href="https://jss367.github.io/doxograph/">
+  <meta property="og:title" content="Doxograph · Organize papers by what they claim">
+  <meta property="og:image" content="https://jss367.github.io/doxograph/doxograph.webp">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <a class="brand" href="./"><img src="doxograph-icon.webp" width="40" height="40" alt="">Doxograph</a>
+    <nav aria-label="Resources">
+      <a href="#setup">Get started</a>
+      <a href="https://github.com/jss367/doxograph">GitHub</a>
+    </nav>
+  </header>
+  <main>
+    <section class="intro" aria-labelledby="title">
+      <h1 id="title">See what every paper says <em>on your question.</em></h1>
+      <p>Add papers and Doxograph splits each one into claims, each backed by a quote from the paper. Claims are grouped by topic, so you can see where papers agree and where they disagree.</p>
+      <a class="download" href="#setup">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 9-4 3 4 3m8-6 4 3-4 3M14 5l-4 14"/></svg>
+        Install from source
+      </a>
+      <p class="version">Mac app or browser · Python 3.13+ · <a href="https://github.com/jss367/doxograph/releases/tag/v0.27.0">v0.27.0</a></p>
+      <p class="version">Uses your API key, your Claude or ChatGPT subscription, or a local model</p>
+    </section>
+    <section class="example" aria-labelledby="sample">
+      <div class="reply">
+        <h2 id="sample">Example topic</h2>
+        <p class="topic" aria-live="polite">#<span id="topic-name">compute-optimal training</span></p>
+        <ul id="claims">
+          <li><span class="cite">Kaplan 2020</span>Under a fixed compute budget, the lowest loss comes from training very large models on relatively little data.</li>
+          <li><span class="cite">Hoffmann 2022</span>For compute-optimal training, model size and training tokens should grow in equal proportion.</li>
+          <li><span class="cite">Hoffmann 2022</span>Current large language models are significantly undertrained for their size.</li>
+          <li><span class="cite">Muennighoff 2023</span>A compute-optimal scaling law that discounts repeated tokens.</li>
+        </ul>
+        <p id="finding" class="tension"><strong>Contradiction</strong> Kaplan 2020 and Hoffmann 2022 disagree on how to split compute between model size and data.</p>
+        <span id="hint">Claims from three scaling-law papers, each with a quote found in its PDF.</span>
+      </div>
+      <fieldset>
+        <legend>Topics</legend>
+        <label><input type="radio" name="topic" value="compute" checked><span>compute-optimal training</span><small>4 claims</small></label>
+        <label><input type="radio" name="topic" value="scaling"><span>scaling laws</span><small>3 claims</small></label>
+        <label><input type="radio" name="topic" value="repetition"><span>data repetition</span><small>3 claims</small></label>
+      </fieldset>
+    </section>
+    <section id="setup">
+      <div>
+        <h2>Read your first paper</h2>
+        <ol>
+          <li>Install Python 3.13 or newer, then run:
+            <pre><code>git clone https://github.com/jss367/doxograph
+cd doxograph
+python3 -m venv .venv
+.venv/bin/pip install -e .</code></pre></li>
+          <li>Run <code>native/build.sh --install</code> to build the Mac app, which needs the Xcode command line tools. You can also run <code>.venv/bin/doxograph serve</code> and use it in a browser.</li>
+          <li>Open <strong>Settings</strong> and choose how to reach a model: an Anthropic or OpenAI API key, a <a href="https://github.com/jss367/doxograph#install">Claude or ChatGPT subscription</a>, or a local model through Ollama.</li>
+          <li>Paste an arXiv ID or drop a PDF. Review the claims it extracts, then open <strong>Findings</strong> to see where your papers agree and disagree.</li>
+        </ol>
+      </div>
+      <a class="screenshot" href="doxograph.webp">
+        <img src="doxograph.webp" width="1792" height="1136" loading="lazy" alt="Doxograph’s Findings page showing a contradiction between Kaplan et al. 2020 and Hoffmann et al. 2022 on compute-optimal training, with each paper’s claim and its supporting quote.">
+        Enlarge the screenshot
+      </a>
+    </section>
+  </main>
+  <footer>
+    <a href="https://juliussimonelli.com/">Julius Simonelli</a>
+    <a href="https://github.com/jss367/doxograph/releases">All releases</a>
+    <a href="https://github.com/jss367/doxograph/issues">Report an issue</a>
+  </footer>
+  <script>
+    const topics = {
+      compute: {
+        name: 'compute-optimal training',
+        claims: [
+          ['Kaplan 2020', 'Under a fixed compute budget, the lowest loss comes from training very large models on relatively little data.'],
+          ['Hoffmann 2022', 'For compute-optimal training, model size and training tokens should grow in equal proportion.'],
+          ['Hoffmann 2022', 'Current large language models are significantly undertrained for their size.'],
+          ['Muennighoff 2023', 'A compute-optimal scaling law that discounts repeated tokens.'],
+        ],
+        finding: ['Contradiction', 'Kaplan 2020 and Hoffmann 2022 disagree on how to split compute between model size and data.'],
+      },
+      scaling: {
+        name: 'scaling laws',
+        claims: [
+          ['Kaplan 2020', 'Language model loss follows a power law in model size, dataset size, and training compute.'],
+          ['Kaplan 2020', 'Within reasonable limits, depth versus width barely affects loss.'],
+          ['Hoffmann 2022', 'Chinchilla (70B) outperforms much larger models trained with similar compute.'],
+        ],
+      },
+      repetition: {
+        name: 'data repetition',
+        claims: [
+          ['Muennighoff 2023', 'Up to four epochs of repeated data change loss negligibly compared with unique data.'],
+          ['Muennighoff 2023', 'With many more repetitions, the value of adding compute decays to zero.'],
+          ['Muennighoff 2023', 'A compute-optimal scaling law that discounts repeated tokens.'],
+        ],
+      },
+    };
+    const choices = document.querySelector('fieldset');
+    const list = document.querySelector('#claims');
+    const finding = document.querySelector('#finding');
+    const show = () => {
+      const topic = topics[choices.querySelector(':checked').value];
+      document.querySelector('#topic-name').textContent = topic.name;
+      list.replaceChildren(...topic.claims.map(([cite, text]) => {
+        const item = document.createElement('li');
+        const label = document.createElement('span');
+        label.className = 'cite';
+        label.textContent = cite;
+        item.append(label, text);
+        return item;
+      }));
+      finding.hidden = !topic.finding;
+      if (topic.finding) {
+        const kind = document.createElement('strong');
+        kind.textContent = topic.finding[0];
+        finding.replaceChildren(kind, ' ' + topic.finding[1]);
+      }
+    };
+    choices.addEventListener('change', show);
+    window.addEventListener('pageshow', show);
+    document.querySelector('#hint').textContent = 'Choose a topic to see the claims filed under it. Every quote behind these claims was found in its PDF.';
+    choices.classList.add('interactive');
+  </script>
+</body>
+</html>
